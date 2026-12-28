@@ -1,0 +1,6 @@
+{
+  "name": "video-style-kits",
+  "owner": { "name": "Mohanad Barakat" },
+  "description": "Teach your AI to make animated videos in one style.",
+  "plugins": [{ "name": "video-styles", "source": "./", "description": "Teach your AI to make animated videos in one style." }]
+}

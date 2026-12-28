@@ -1,0 +1,10 @@
+{
+  "name": "video-styles",
+  "version": "1.0.0",
+  "description": "Teach your AI to make animated videos in one style.",
+  "author": { "name": "Mohanad Barakat" },
+  "homepage": "https://mbai-group.com/open-source",
+  "repository": "https://github.com/mohanadbarakattt/video-style-kits",
+  "license": "MIT",
+  "keywords": ["claymation", "stop-motion", "animation", "video", "claude-skills", "agent-skills", "webgl"]
+}
