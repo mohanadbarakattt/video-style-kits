@@ -15,7 +15,7 @@ Pixel art scenes with a small set of colours and woven skies.
 npx skills add mohanadbarakattt/video-style-kits --skill pixels
 ```
 
-[The skill](skills/pixels/SKILL.md) · [One file for ChatGPT, Gemini or Grok](skills/pixels/all-in-one.md) · [Preview video](skills/pixels/preview.mp4) · [Make it in Virlo Studio](https://www.virlo.studio/animate?style=pixel&utm_source=github&utm_campaign=pixels)
+[The skill](skills/pixels/SKILL.md) · [One file for ChatGPT, Gemini or Grok](skills/pixels/all-in-one.md) · [Preview video](skills/pixels/preview.mp4) · [Make it in Virlo Studio](https://www.virlo.studio/animate?style=pixelhd&utm_source=github&utm_campaign=pixels)
 
 ### Poster
 
