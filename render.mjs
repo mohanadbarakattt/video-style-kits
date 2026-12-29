@@ -3,7 +3,7 @@
 //   node render.mjs clay --still 2  -> one picture, to check a change quickly
 // Needs ffmpeg, Chrome or Edge, and playwright-core (npm i playwright-core, or set PLAYWRIGHT to its folder).
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -22,7 +22,7 @@ if (still) { for (const s of at.split(',')) writeFileSync(join(tmpdir(), `${styl
 else {
   const tmp = mkdtempSync(join(tmpdir(), 'style-')); 
   for (let i = 0; i < LOOP * FPS; i++) writeFileSync(join(tmp, `${String(i).padStart(3, '0')}.png`), await shot(i / FPS, 2));
-  writeFileSync(join(dir, 'poster.png'), await shot(2.25, 3));
+  writeFileSync(join(dir, 'poster.png'), await shot(JSON.parse(readFileSync(join(dir, 'style.json'), 'utf8')).cover ?? 2.25, 3));
   const ff = (...a) => execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(FPS), '-i', join(tmp, '%03d.png'), ...a]);
   ff('-r', '24', '-c:v', 'libx264', '-crf', '20', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', join(dir, 'preview.mp4'));
   ff('-vf', 'scale=640:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=160[p];[b][p]paletteuse=dither=bayer:bayer_scale=4', join(dir, 'preview.gif'));
