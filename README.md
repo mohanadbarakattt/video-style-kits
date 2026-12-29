@@ -5,9 +5,9 @@
 Each kit is one skill, one starter file and three prompts to copy. Your AI writes the scene, and your browser draws and saves the video. Free, [MIT](LICENSE), no account.
 
 <!-- styles -->
-### Pixels
+### Pixel art
 
-<a href="skills/pixels"><img src="skills/pixels/preview.gif" width="640" alt="Pixels: Pixel art scenes with a small set of colours and woven skies."></a>
+<a href="skills/pixels"><img src="skills/pixels/preview.gif" width="640" alt="Pixel art: Pixel art scenes with a small set of colours and woven skies."></a>
 
 Pixel art scenes with a small set of colours and woven skies.
 
@@ -15,7 +15,7 @@ Pixel art scenes with a small set of colours and woven skies.
 npx skills add mohanadbarakattt/video-style-kits --skill pixels
 ```
 
-[The skill](skills/pixels/SKILL.md) · [One file for ChatGPT, Gemini or Grok](skills/pixels/all-in-one.md) · [Preview video](skills/pixels/preview.mp4) · [Make it in Virlo Studio](https://www.virlo.studio/animate?style=pixel)
+[The skill](skills/pixels/SKILL.md) · [One file for ChatGPT, Gemini or Grok](skills/pixels/all-in-one.md) · [Preview video](skills/pixels/preview.mp4) · [Make it in Virlo Studio](https://www.virlo.studio/animate?style=pixel&utm_source=github&utm_campaign=pixels)
 
 ### Poster
 
@@ -27,7 +27,7 @@ Old print posters that move: dots, sun rays and five inks.
 npx skills add mohanadbarakattt/video-style-kits --skill poster
 ```
 
-[The skill](skills/poster/SKILL.md) · [One file for ChatGPT, Gemini or Grok](skills/poster/all-in-one.md) · [Preview video](skills/poster/preview.mp4) · [Make it in Virlo Studio](https://www.virlo.studio/animate?style=poster)
+[The skill](skills/poster/SKILL.md) · [One file for ChatGPT, Gemini or Grok](skills/poster/all-in-one.md) · [Preview video](skills/poster/preview.mp4) · [Make it in Virlo Studio](https://www.virlo.studio/animate?style=poster&utm_source=github&utm_campaign=poster)
 
 ### Clay
 
@@ -39,7 +39,7 @@ Soft clay figures with finger marks, moved by hand.
 npx skills add mohanadbarakattt/video-style-kits --skill clay
 ```
 
-[The skill](skills/clay/SKILL.md) · [One file for ChatGPT, Gemini or Grok](skills/clay/all-in-one.md) · [Preview video](skills/clay/preview.mp4) · [Make it in Virlo Studio](https://www.virlo.studio/animate?style=clay)
+[The skill](skills/clay/SKILL.md) · [One file for ChatGPT, Gemini or Grok](skills/clay/all-in-one.md) · [Preview video](skills/clay/preview.mp4) · [Make it in Virlo Studio](https://www.virlo.studio/animate?style=clay&utm_source=github&utm_campaign=clay)
 <!-- /styles -->
 
 ## Use one
