@@ -55,3 +55,6 @@ The previews here are made from the starter files themselves, with `node render.
 [Virlo Studio](https://www.virlo.studio) makes unlimited videos in these and many more styles, in your browser.
 
 More free kits: [mbai-group.com/open-source](https://mbai-group.com/open-source)
+
+
+Like this? Tip $5 in crypto: https://nowpayments.io/payment/?iid=5335075414
