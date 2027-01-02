@@ -178,18 +178,20 @@ window.drawAt = (sec) => {
   g.setTransform(S, 0, 0, S, W / 2, H / 2); scene(n / STEP % LOOP);
   g.setTransform(1, 0, 0, 1, 0, 0); g.save(); if (n % 4 > 1) { g.translate(W, H); g.rotate(Math.PI); } g.drawImage(paper, 0, 0); g.restore();
 };
-// Draws every picture first, in better quality, then plays them into the recorder. So a slow computer loses nothing.
+// Writes every picture into the video file itself (WebM, VP8). So a slow computer takes longer, but loses nothing.
+const bytes = (v) => { const b = []; do { b.unshift(v % 256); v = Math.floor(v / 256); } while (v); return b; }, join = (list) => { const out = new Uint8Array(list.reduce((n, x) => n + x.length, 0)); let at = 0; for (const x of list) { out.set(x, at); at += x.length; } return out; };
+const el = (id, ...body) => { const data = join(body), n = data.length; return join([bytes(id), [0x10 | (n / 2 ** 24), (n >> 16) & 255, (n >> 8) & 255, n & 255], data]); }, num = (id, v) => el(id, bytes(v)), str = (id, s) => el(id, new TextEncoder().encode(s));
+const webm = (film, ms) => { const len = new Uint8Array(8); new DataView(len.buffer).setFloat64(0, ms); return new Blob([el(0x1A45DFA3, num(0x4286, 1), num(0x42F7, 1), num(0x42F2, 4), num(0x42F3, 8), str(0x4282, 'webm'), num(0x4287, 2), num(0x4285, 2)),
+  el(0x18538067, el(0x1549A966, num(0x2AD7B1, 1e6), el(0x4489, len), str(0x4D80, 'poster'), str(0x5741, 'poster')), el(0x1654AE6B, el(0xAE, num(0xD7, 1), num(0x73C5, 1), num(0x83, 1), str(0x86, 'V_VP8'), el(0xE0, num(0xB0, W), num(0xBA, H)))),
+    ...film.map((f) => el(0x1F43B675, num(0xE7, f.ms), el(0xA3, [0x81, 0, 0, f.key ? 0x80 : 0], f.data))))], { type: 'video/webm' }); };
 document.getElementById('save').onclick = async (e) => {
-  const b = e.target, total = LOOP * STEP, shots = [], wait = (ms) => new Promise((r) => setTimeout(r, ms)); b.disabled = saving = true;
-  for (let i = 0; i < total; i++) { b.textContent = `Drawing ${i + 1} of ${total}`; drawAt(i / STEP, 2); shots.push(await new Promise((r) => c.toBlob(r, 'image/webp', .95))); await wait(0); }
-  b.textContent = 'Recording'; const film = document.createElement('canvas'); film.width = W; film.height = H; const pen = film.getContext('2d'), parts = [];
-  let next = await createImageBitmap(shots[0]); pen.drawImage(next, 0, 0);
-  const rec = new MediaRecorder(film.captureStream(30), { videoBitsPerSecond: 16e6 }); rec.ondataavailable = (x) => parts.push(x.data);
-  const done = new Promise((r) => { rec.onstop = r; }); rec.start(); const from = performance.now();
-  for (let i = 0; i < total; i++) { pen.drawImage(next, 0, 0); if (i + 1 < total) next = await createImageBitmap(shots[i + 1]); await wait(Math.max(0, from + (i + 1) * 1000 / STEP - performance.now())); }
-  rec.stop(); await done;
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(parts, { type: rec.mimeType })); a.download = 'poster.webm'; a.click();
-  b.disabled = saving = false; b.textContent = 'Save video';
+  const b = e.target, total = LOOP * STEP, film = [], wait = () => new Promise((r) => setTimeout(r, 0)); if (!window.VideoEncoder) { b.textContent = 'Open this page in Chrome or Edge to save'; return; }
+  b.disabled = saving = true; let bad; const enc = new VideoEncoder({ error: (x) => { bad = x; }, output: (k) => { const data = new Uint8Array(k.byteLength); k.copyTo(data); film.push({ ms: Math.round(k.timestamp / 1000), key: k.type === 'key', data }); } });
+  enc.configure({ codec: 'vp8', width: W, height: H, bitrate: 16e6, framerate: STEP, latencyMode: 'quality' });
+  for (let i = 0; i < total && !bad; i++) { b.textContent = `Drawing ${i + 1} of ${total}`; drawAt(i / STEP, 2); const f = new VideoFrame(c, { timestamp: Math.round(i * 1e6 / STEP), duration: Math.round(1e6 / STEP) }); enc.encode(f, { keyFrame: i % 24 === 0 }); f.close(); do await wait(); while (enc.encodeQueueSize > 2 && !bad); }
+  if (!bad) await enc.flush().catch((x) => { bad = x; });
+  if (!bad) { const a = document.createElement('a'); a.href = URL.createObjectURL(webm(film, LOOP * 1000)); a.download = 'poster.webm'; a.click(); }
+  b.disabled = saving = false; b.textContent = bad ? 'It did not save. Try again' : 'Save video';
 };
 let last = -1, saving = false; const start = performance.now();
 if (!ask.has('still')) (function tick() { const n = Math.floor((performance.now() - start) / 1000 * STEP); if (n !== last && !saving) { last = n; drawAt(n / STEP); } requestAnimationFrame(tick); })();
